@@ -553,6 +553,7 @@ MainWindow::MainWindow(QWidget *parent)
         if (state != Qt::ApplicationActive && (m_sstvTxActive || m_sstvTxStarting))
             stopSstvTransmission();
 #ifdef Q_OS_IOS
+        updateIosIdleTimer();
         // A latched voice PTT must not outlive the foreground: the operator
         // can no longer see TX ON or tap it off, and iOS stops our audio.
         if (state != Qt::ApplicationActive && m_pttActive)
@@ -2889,6 +2890,9 @@ MainWindow::MainWindow(QWidget *parent)
 }
 
 MainWindow::~MainWindow() {
+#ifdef Q_OS_IOS
+    IosWindow::setIdleTimerDisabled(false);
+#endif
     stopFt8Transmit();
     m_ft8Receiver->setCapture(false, Ft8::Mode::FT8);
     // SSTV owns a keyed program-audio path. Close its producer before the
@@ -5833,9 +5837,19 @@ void MainWindow::onDisconnectClicked() {
 
 void MainWindow::onStateChanged(TcpClient::ConnectionState state) {
     m_connectionState = state;
+#ifdef Q_OS_IOS
+    updateIosIdleTimer();
+#endif
     updateConnectionState(state);
     updateNoRadioHint();
 }
+
+#ifdef Q_OS_IOS
+void MainWindow::updateIosIdleTimer() {
+    IosWindow::setIdleTimerDisabled(m_connectionState == TcpClient::Connected &&
+                                    QGuiApplication::applicationState() == Qt::ApplicationActive);
+}
+#endif
 
 void MainWindow::onError(const QString &error) {
     m_connectionStatusLabel->setText("Error: " + error);

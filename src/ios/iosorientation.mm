@@ -122,6 +122,12 @@ void IosOrientation::allowPortraitAndLandscape() {
     requestOrientations(UIInterfaceOrientationMaskAll);
 }
 
+void IosWindow::setIdleTimerDisabled(bool disabled) {
+    onMainThread(^{
+        [UIApplication sharedApplication].idleTimerDisabled = disabled;
+    });
+}
+
 int IosWindow::controlsTopInset() {
     // iPadOS draws its window controls over the top-left of a windowed app and
     // does not report them as a safe-area inset, so hand-placed screens would
