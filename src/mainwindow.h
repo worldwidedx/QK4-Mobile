@@ -199,6 +199,9 @@ private:
     void showRitXitAdjustment(bool preferXit);
     void showFeatureAdjustment(int feature);
     void updateConnectionState(TcpClient::ConnectionState state);
+#ifdef Q_OS_IOS
+    void updateIosIdleTimer();
+#endif
     QString formatFrequency(quint64 freq);
     void updateModeLabels();
     void refreshTxPopupForMode();
