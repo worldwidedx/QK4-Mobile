@@ -11,6 +11,34 @@ v1.0.8 release](https://github.com/worldwidedx/QK4-Mobile/releases/tag/v1.0.8).
 
 ![QK4 Mobile v0.8.0 console](./docs/images/QK4-Mobile-v0.8.0-Console.png)
 
+## What’s new in v1.0.8.1
+
+QK4 Mobile v1.0.8.1 improves the main panadapter’s scale, averaging, and
+waterfall appearance, and keeps the iPhone and iPad display awake during an
+active radio connection.
+
+### Panadapter and waterfall improvements
+
+The main spectrum display follows the K4’s REF and SCALE settings, with
+intermediate dBm labels for reading signal levels. Updated power averaging
+smooths the spectrum and waterfall, while revised waterfall colors make
+quiet-band activity easier to see.
+
+Changing AVG applies the new averaging setting to incoming data while
+retaining the displayed waterfall history.
+
+### Keep the iOS display awake while connected
+
+On iPhone and iPad, QK4 Mobile keeps the display awake while the app is in
+the foreground and connected to the K4. Normal automatic locking resumes
+when the radio disconnects or the app leaves the foreground. The device’s
+side button remains available for manual locking.
+
+### Development portability
+
+Repository workspace instructions support contributors using their own
+checkout locations.
+
 ## Project lineage
 
 This repository is maintained as an official fork of [QK4](https://github.com/mikeg-dal/QK4), created by Mike Garcia, KF5O. Android development and phone UX adaptation are by [worldwideDX.com](https://worldwidedx.com/).
